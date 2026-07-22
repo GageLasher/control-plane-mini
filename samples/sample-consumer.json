@@ -1,0 +1,9 @@
+{
+  "applicationName": "fraud-analytics",
+  "consumerGroupId": "commerce-orders-fraud-cg",
+  "environment": "DEV",
+  "accessDurationDays": 90,
+  "businessOwner": "Risk & Fraud",
+  "technicalOwner": "deepa.n@fidelity.com",
+  "status": "REGISTERED"
+}

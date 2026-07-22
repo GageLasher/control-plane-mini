@@ -1,0 +1,10 @@
+{
+  "applicationName": "order-service",
+  "businessOwner": "Commerce Product Team",
+  "technicalOwner": "jane.doe@fidelity.com",
+  "costCenter": "CC-4471",
+  "domain": "Commerce",
+  "environment": "DEV",
+  "contactOnCall": "#commerce-oncall",
+  "status": "REGISTERED"
+}

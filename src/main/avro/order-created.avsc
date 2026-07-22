@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "OrderCreated",
+  "namespace": "com.fidelity.edp.commerce",
+  "doc": "An order was created. Routing/identity fields up top, payload below.",
+  "fields": [
+    { "name": "eventId", "type": "string", "doc": "Unique event id (UUID)." },
+    { "name": "orderId", "type": "string", "doc": "Business order id." },
+    { "name": "customerId", "type": "string", "doc": "Routing/partition key. Confirm not PII before real use." },
+    { "name": "orderTotal", "type": "double", "doc": "Order total amount." },
+    { "name": "currency", "type": "string", "doc": "ISO 4217, e.g. USD." },
+    { "name": "itemCount", "type": "int", "doc": "Number of line items." },
+    { "name": "status", "type": "string", "doc": "e.g. CREATED, CONFIRMED." },
+    { "name": "createdAt", "type": "long", "doc": "Event time (epoch millis)." },
+    { "name": "lob", "type": "string", "default": "commerce", "doc": "Line of business." }
+  ]
+}

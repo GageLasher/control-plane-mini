@@ -1,0 +1,145 @@
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #f4f6f8;
+  color: #1e2530;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid #e5e8ec;
+    font-size: 0.92rem;
+  }
+
+  th {
+    background: #eef1f5;
+    font-weight: 600;
+  }
+
+  tr:hover td {
+    background: #fafbfc;
+  }
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  border: 1px solid #1e2530;
+  background: #1e2530;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+
+  &--secondary {
+    background: #fff;
+    color: #1e2530;
+  }
+
+  &--danger {
+    background: #b3261e;
+    border-color: #b3261e;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    padding: 0.5rem;
+    border: 1px solid #ccd2da;
+    border-radius: 4px;
+    font-size: 0.95rem;
+  }
+
+  .error {
+    color: #b3261e;
+    font-size: 0.8rem;
+  }
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.banner {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+
+  &--error {
+    background: #fbe9e7;
+    color: #b3261e;
+  }
+
+  &--success {
+    background: #e3f4e8;
+    color: #1e6b34;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #eef1f5;
+  color: #1e2530;
+
+  &--REGISTERED {
+    background: #e3f4e8;
+    color: #1e6b34;
+  }
+
+  &--ONBOARDING {
+    background: #fff4d9;
+    color: #8a6100;
+  }
+
+  &--RETIRED,
+  &--EXPIRED {
+    background: #f1f1f1;
+    color: #6b6b6b;
+  }
+}

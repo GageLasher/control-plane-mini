@@ -1,0 +1,68 @@
+<div class="toolbar">
+  <h1>{{ isEdit ? 'Edit Producer' : 'New Producer' }}</h1>
+  <a class="btn btn--secondary" routerLink="/producers">← Back</a>
+</div>
+
+@if (error()) {
+  <div class="banner banner--error">{{ error() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-field">
+    <label for="applicationName">Application Name</label>
+    <input id="applicationName" formControlName="applicationName" placeholder="order-service" />
+    @if (form.controls.applicationName.invalid && form.controls.applicationName.touched) {
+      <span class="error">Application name is required.</span>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="domain">Domain</label>
+    <input id="domain" formControlName="domain" placeholder="Commerce" />
+  </div>
+
+  <div class="form-field">
+    <label for="environment">Environment</label>
+    <select id="environment" formControlName="environment">
+      @for (env of environments; track env) {
+        <option [value]="env">{{ env }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="businessOwner">Business Owner</label>
+    <input id="businessOwner" formControlName="businessOwner" placeholder="Commerce Product Team" />
+  </div>
+
+  <div class="form-field">
+    <label for="technicalOwner">Technical Owner (email)</label>
+    <input id="technicalOwner" formControlName="technicalOwner" placeholder="jane.doe@fidelity.com" />
+    @if (form.controls.technicalOwner.invalid && form.controls.technicalOwner.touched) {
+      <span class="error">A valid email is required.</span>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="costCenter">Cost Center</label>
+    <input id="costCenter" formControlName="costCenter" placeholder="CC-4471" />
+  </div>
+
+  <div class="form-field">
+    <label for="contactOnCall">Contact On-Call</label>
+    <input id="contactOnCall" formControlName="contactOnCall" placeholder="#commerce-oncall" />
+  </div>
+
+  <div class="form-field">
+    <label for="status">Status</label>
+    <select id="status" formControlName="status">
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </div>
+
+  <button class="btn" type="submit" [disabled]="saving()">
+    {{ saving() ? 'Saving…' : 'Save' }}
+  </button>
+</form>

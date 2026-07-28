@@ -1,0 +1,41 @@
+<h1>Events</h1>
+<p>Trigger the onboarding publish endpoints exposed by the control-plane-mini service.</p>
+
+@if (error()) {
+  <div class="banner banner--error">{{ error() }}</div>
+}
+
+<div class="panels">
+  <section class="panel">
+    <h2>Plain Kafka message</h2>
+    <p class="hint">Sends a raw string to <code>onboarding.hello</code> via <code>/api/v1/dev/publish-test</code>.</p>
+    <div class="form-field">
+      <label for="testMessage">Message</label>
+      <input id="testMessage" [ngModel]="testMessage()" (ngModelChange)="testMessage.set($event)" />
+    </div>
+    <button class="btn" (click)="publishTest()" [disabled]="sendingTest()">
+      {{ sendingTest() ? 'Sending…' : 'Publish test message' }}
+    </button>
+  </section>
+
+  <section class="panel">
+    <h2>OrderCreated (Avro)</h2>
+    <p class="hint">
+      Publishes a sample <code>OrderCreated</code> Avro record to <code>commerce.orders.v1</code> via
+      <code>/api/v1/dev/publish-event</code>. Requires the schema to already be registered in the Schema Registry
+      (governed — <code>auto.register.schemas=false</code>).
+    </p>
+    <button class="btn" (click)="publishOrderCreated()" [disabled]="sendingOrder()">
+      {{ sendingOrder() ? 'Sending…' : 'Publish OrderCreated event' }}
+    </button>
+  </section>
+</div>
+
+@if (log().length > 0) {
+  <h2>Activity</h2>
+  <ul class="log">
+    @for (entry of log(); track entry) {
+      <li>{{ entry }}</li>
+    }
+  </ul>
+}

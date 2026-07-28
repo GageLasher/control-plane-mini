@@ -1,0 +1,33 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: #1e2530;
+  color: #fff;
+
+  &__brand {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  &__links {
+    display: flex;
+    gap: 1.25rem;
+
+    a {
+      color: #c3cad6;
+      text-decoration: none;
+      font-size: 0.95rem;
+
+      &.active {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+}

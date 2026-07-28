@@ -25,6 +25,7 @@ com/fidelity/edp/control_plane_mini/consumer/ConsumerService.class
 com/fidelity/edp/control_plane_mini/consumer/dto/UpdateConsumerRequest.class
 com/fidelity/edp/commerce/OrderCreated$Builder.class
 com/fidelity/edp/control_plane_mini/common/ApiError.class
+com/fidelity/edp/control_plane_mini/common/WebConfig.class
 com/fidelity/edp/control_plane_mini/common/GlobalExceptionHandler.class
 com/fidelity/edp/control_plane_mini/common/DuplicateResourceException.class
 com/fidelity/edp/control_plane_mini/producer/Producer.class

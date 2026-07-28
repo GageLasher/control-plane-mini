@@ -1,0 +1,66 @@
+<div class="toolbar">
+  <h1>{{ isEdit ? 'Edit Consumer' : 'New Consumer' }}</h1>
+  <a class="btn btn--secondary" routerLink="/consumers">← Back</a>
+</div>
+
+@if (error()) {
+  <div class="banner banner--error">{{ error() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-field">
+    <label for="applicationName">Application Name</label>
+    <input id="applicationName" formControlName="applicationName" placeholder="fraud-analytics" />
+    @if (form.controls.applicationName.invalid && form.controls.applicationName.touched) {
+      <span class="error">Application name is required.</span>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="consumerGroupId">Consumer Group Id</label>
+    <input id="consumerGroupId" formControlName="consumerGroupId" placeholder="commerce-orders-fraud-cg" />
+  </div>
+
+  <div class="form-field">
+    <label for="environment">Environment</label>
+    <select id="environment" formControlName="environment">
+      @for (env of environments; track env) {
+        <option [value]="env">{{ env }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="accessDurationDays">Access Duration (days)</label>
+    <input id="accessDurationDays" type="number" min="1" formControlName="accessDurationDays" />
+    @if (form.controls.accessDurationDays.invalid && form.controls.accessDurationDays.touched) {
+      <span class="error">Must be at least 1 day.</span>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="businessOwner">Business Owner</label>
+    <input id="businessOwner" formControlName="businessOwner" placeholder="Risk & Fraud" />
+  </div>
+
+  <div class="form-field">
+    <label for="technicalOwner">Technical Owner (email)</label>
+    <input id="technicalOwner" formControlName="technicalOwner" placeholder="deepa.n@fidelity.com" />
+    @if (form.controls.technicalOwner.invalid && form.controls.technicalOwner.touched) {
+      <span class="error">A valid email is required.</span>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="status">Status</label>
+    <select id="status" formControlName="status">
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </div>
+
+  <button class="btn" type="submit" [disabled]="saving()">
+    {{ saving() ? 'Saving…' : 'Save' }}
+  </button>
+</form>

@@ -4,6 +4,7 @@
 /Users/gagelasher/control-plane-mini/src/main/java/com/fidelity/edp/control_plane_mini/common/Environment.java
 /Users/gagelasher/control-plane-mini/src/main/java/com/fidelity/edp/control_plane_mini/common/GlobalExceptionHandler.java
 /Users/gagelasher/control-plane-mini/src/main/java/com/fidelity/edp/control_plane_mini/common/NotFoundException.java
+/Users/gagelasher/control-plane-mini/src/main/java/com/fidelity/edp/control_plane_mini/common/WebConfig.java
 /Users/gagelasher/control-plane-mini/src/main/java/com/fidelity/edp/control_plane_mini/consumer/Consumer.java
 /Users/gagelasher/control-plane-mini/src/main/java/com/fidelity/edp/control_plane_mini/consumer/ConsumerController.java
 /Users/gagelasher/control-plane-mini/src/main/java/com/fidelity/edp/control_plane_mini/consumer/ConsumerRepository.java

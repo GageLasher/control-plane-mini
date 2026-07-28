@@ -1,0 +1,20 @@
+<h1>Commerce Control Plane</h1>
+<p>Admin console for the control-plane-mini service — registers producers and consumers for the <code>commerce.orders.v1</code> topic.</p>
+
+<div class="cards">
+  <a class="card" routerLink="/producers">
+    <span class="card__label">Producers</span>
+    <span class="card__value">{{ producerCount() ?? '—' }}</span>
+    <span class="card__sub">{{ registeredProducerCount() ?? '—' }} registered</span>
+  </a>
+  <a class="card" routerLink="/consumers">
+    <span class="card__label">Consumers</span>
+    <span class="card__value">{{ consumerCount() ?? '—' }}</span>
+    <span class="card__sub">{{ registeredConsumerCount() ?? '—' }} registered</span>
+  </a>
+  <a class="card" routerLink="/events">
+    <span class="card__label">Events</span>
+    <span class="card__value">→</span>
+    <span class="card__sub">Publish test / OrderCreated</span>
+  </a>
+</div>
